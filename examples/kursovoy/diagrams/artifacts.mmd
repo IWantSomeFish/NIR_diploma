@@ -1,11 +1,7 @@
+%%{init: {"theme": "base", "htmlLabels": false, "flowchart": {"htmlLabels": false, "curve": "basis", "nodeSpacing": 32, "rankSpacing": 45}}}%%
 flowchart TD
-    output[output/] --> author[Автор А/]
-    author --> workA[Произведение А/]
-    author --> workB[Произведение Б/]
-    workA --> charA[characters.json — Персонажи]
-    workA --> locA[locations.json — Окружение]
-    workA --> setA[setting.json — Сеттинг]
-    workB --> charB[characters.json — Персонажи]
-    workB --> locB[locations.json — Окружение]
-    workB --> setB[setting.json — Сеттинг]
-    output --> other[Другие авторы / другие произведения]
+    O["output"] --> A["Автор"]
+    A --> W["Произведение"]
+    W --> C["characters.json"]
+    W --> L["locations.json"]
+    W --> S["setting.json"]

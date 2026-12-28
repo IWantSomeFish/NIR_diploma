@@ -1,13 +1,17 @@
+%%{init: {"theme": "base", "htmlLabels": false, "flowchart": {"htmlLabels": false, "curve": "basis", "nodeSpacing": 38, "rankSpacing": 55}}}%%
 flowchart LR
-    User[Пользователь: текст и метаданные] --> App
-    subgraph App[Программа на Python]
-      Input[Проверка входа] --> Prompt[Формирование запроса RCTF]
-      Prompt --> Client[HTTP-клиент]
-      Client --> Parser[Разбор и проверка JSON]
+    U["Пользователь"] --> A["Программа на Python"]
+
+    subgraph Python["Прикладная логика"]
+        A --> V["Проверка входа"]
+        V --> P["Запрос RCTF"]
+        P --> C["HTTP-клиент"]
+        C --> J["Разбор и проверка JSON"]
     end
-    Client -->|POST /api/generate| Ollama[Локальный сервер Ollama]
-    Ollama --> Model[Выбранная LLM]
-    Model --> Ollama
-    Ollama -->|Ответ API| Parser
-    Parser -->|валидные артефакты| Store[Файловая система]
-    Parser -->|ошибка проверки| Log[Журнал ошибок]
+
+    C -->|"POST /api/generate"| O["Сервер Ollama"]
+    O --> M["Языковая модель"]
+    M --> O
+    O -->|"Ответ API"| J
+    J -->|"Корректный ответ"| FS["Файловая система"]
+    J -->|"Ошибка"| L["Журнал ошибок"]
