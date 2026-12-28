@@ -1,0 +1,24 @@
+%%{init: {"theme": "base", "sequence": {"actorMargin": 35, "boxMargin": 8, "messageMargin": 28}}}%%
+sequenceDiagram
+    actor U as Пользователь
+    participant A as Python-программа
+    participant S as Сервер Ollama
+    participant M as Языковая модель
+    participant F as Файловая система
+
+    U->>A: Текст и метаданные
+    A->>A: Проверка входа
+    A->>A: Сборка запроса RCTF
+    A->>S: POST /api/generate
+    S->>M: Запрос на генерацию
+    M-->>S: Структурированный ответ
+    S-->>A: JSON в поле response
+    A->>A: Разбор и проверка схемы
+
+    alt Схема пройдена
+        A->>F: Сохранить артефакты
+        F-->>A: Успешная запись
+        A-->>U: Результат обработки
+    else Ошибка API или схемы
+        A-->>U: Диагностическое сообщение
+    end
